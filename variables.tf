@@ -6,6 +6,7 @@ Required:
 Optional:
     - managed_by
     - settings
+    - standalone
     - type
     - unit
 EOT
@@ -18,7 +19,8 @@ EOT
       abuse_contact_email = optional(string)
       enforce_twofactor   = optional(bool)
     }))
-    type = optional(string)
+    standalone = optional(bool)
+    type       = optional(string)
     unit = optional(object({
       id = optional(string)
     }))

@@ -18,6 +18,10 @@ output "accounts_settings" {
   description = "Map of settings values across all accounts, keyed the same as var.accounts except keys with no settings are omitted"
   value       = { for k, v in cloudflare_account.accounts : k => v.settings if v.settings != null && length(v.settings) > 0 }
 }
+output "accounts_standalone" {
+  description = "Map of standalone values across all accounts, keyed the same as var.accounts except keys with no standalone are omitted"
+  value       = { for k, v in cloudflare_account.accounts : k => v.standalone if v.standalone != null }
+}
 output "accounts_type" {
   description = "Map of type values across all accounts, keyed the same as var.accounts except keys with no type are omitted"
   value       = { for k, v in cloudflare_account.accounts : k => v.type if v.type != null && length(v.type) > 0 }
